@@ -1,0 +1,8 @@
+# Third-party CAD models (large; re-download from the sources in README)
+cad-external/
+
+# Separate third-party git repository
+basic-multiple-interval-pseudospectral/
+
+# OS
+.DS_Store
