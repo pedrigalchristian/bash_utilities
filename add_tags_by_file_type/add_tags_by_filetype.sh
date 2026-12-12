@@ -2,6 +2,15 @@
 #
 #  Adds tags to folders that contain a specific file type.
 #
+#  Finds every folder (up to -m levels deep) under -f that contains a file of
+#  the type named by -t (MATLAB, Python, Cpp, Bash, STL), lists them, and with
+#  -a adds that name as a macOS Finder tag to each folder after confirming.
+#
+#  Requires: bash 4+ (associative arrays; `brew install bash`) and the `tag`
+#  command-line tool (`brew install tag`).
+#
+#  Example: ./add_tags_by_filetype.sh -t Python -f ~/Dev -m 4 -a
+#
 #  Author: Christian Pedrigal
 #  Date: 3/28/2024
 #  Version: v0.0.1
@@ -12,6 +21,7 @@ ADD=0
 depth=10
 
 # Functions
+# Print usage and exit.
 display_help() {
     echo -e "add_tags_by_filetype.sh -t <TAG> [-f <FILE_PATH>] [-d|l|a|h]"
     echo -e "[-t] <tag> (Mandatory)"
@@ -24,6 +34,7 @@ display_help() {
     exit 0;
 }
 
+# Ask for confirmation before tagging; exit unless the answer is "y".
 prompt_user_first() {
 
     echo
